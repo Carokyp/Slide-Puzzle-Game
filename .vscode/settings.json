@@ -2,6 +2,29 @@
   "editor.defaultFormatter": "esbenp.prettier-vscode",
   "editor.formatOnSave": true,
   "editor.formatOnPaste": true,
+  
+  // Suggestions plus discrètes et moins intrusives
+  "editor.quickSuggestions": {
+    "other": "inline", 
+    "comments": false,
+    "strings": false
+  },
+  "editor.quickSuggestionsDelay": 1000,
+  "editor.suggestOnTriggerCharacters": true,
+  "editor.acceptSuggestionOnCommitCharacter": false,
+  "editor.acceptSuggestionOnEnter": "smart",
+  "editor.suggest.showKeywords": true,
+  "editor.suggest.showSnippets": false,
+  "editor.suggest.insertMode": "replace",
+  "editor.suggest.filterGraceful": true,
+  "editor.wordBasedSuggestions": "currentDocument",
+  "editor.parameterHints.enabled": true,
+  "editor.parameterHints.cycle": false,
+  
+  // Copilot plus discret
+  "github.copilot.editor.enableAutoCompletions": true,
+  "github.copilot.editor.enableCodeActions": false,
+  
   "[javascript]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode"
   },

@@ -6,7 +6,9 @@ let otherTile; //blank tile
 
 let turns = 0;
 
-let imgOrder = ['1', '2', '3', '4', '5', '6', '7', '8', '9'];
+//let imgOrder = ['1', '2', '3', '4', '5', '6', '7', '8', '9'];
+
+let imgOrder = ['4', '2', '8', '5', '1', '6', '7', '9', '3'];
 
 window.onload = function () {
   for (let r = 0; r < row; r++) {
@@ -15,7 +17,29 @@ window.onload = function () {
       //giving us the location of the current tile within the puzzle board
       let tile = document.createElement('img');
       tile.id = r.toString() + '-' + c.toString();
-      tile.src = imgOrder.shift() + '.jpg';
+      tile.src = 'images/' + imgOrder.shift() + '.jpg';
+
+      // Drag and drop functionality
+      tile.addEventListener('dragstart', dragStart);
+      tile.addEventListener('dragover', dragOver);
+      tile.addEventListener('dragenter', dragEnter);
+      tile.addEventListener('dragleave', dragLeave);
+      tile.addEventListener('drop', dragDrop);
+      tile.addEventListener('dragend', dragEnd);
+
+      document.getElementById('board').append(tile);
     }
   }
 };
+
+function dragStart() {}
+
+function dragOver() {}
+
+function dragEnter() {}
+
+function dragLeave() {}
+
+function dragDrop() {}
+
+function dragEnd() {}
