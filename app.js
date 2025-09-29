@@ -20,26 +20,66 @@ window.onload = function () {
       tile.src = 'images/' + imgOrder.shift() + '.jpg';
 
       // Drag and drop functionality
-      tile.addEventListener('dragstart', dragStart);
-      tile.addEventListener('dragover', dragOver);
-      tile.addEventListener('dragenter', dragEnter);
-      tile.addEventListener('dragleave', dragLeave);
-      tile.addEventListener('drop', dragDrop);
-      tile.addEventListener('dragend', dragEnd);
+      tile.addEventListener('dragstart', dragStart); //click and hold tile
+      tile.addEventListener('dragover', dragOver); //hover over other tile
+      tile.addEventListener('dragenter', dragEnter); //hover enter other tile
+      tile.addEventListener('dragleave', dragLeave); //hover away from other tile
+      tile.addEventListener('drop', dragDrop); //release mouse over other tile
+      tile.addEventListener('dragend', dragEnd); //after drag and drop is completed
 
       document.getElementById('board').append(tile);
     }
   }
 };
 
-function dragStart() {}
+function dragStart() {
+  currentTile = this;
+}
 
-function dragOver() {}
+function dragOver(e) {
+  e.preventDefault();
+}
 
-function dragEnter() {}
+function dragEnter(e) {
+  e.preventDefault();
+}
 
 function dragLeave() {}
 
-function dragDrop() {}
+function dragDrop() {
+  otherTile = this; //the tile we are hovering over and dropping on
+}
 
-function dragEnd() {}
+function dragEnd() {
+  if (!otherTile.src.includes('3.jpg')) {
+    return;
+  }
+
+  let currentPos = currentTile.id.split('-'); // ex "0-0" -> ["0","0"]
+  let r = parseInt(currentPos[0]);
+  let c = parseInt(currentPos[1]);
+
+  let otherPos = otherTile.id.split('-'); // ex "0-0" -> ["0","0"]
+  let r2 = parseInt(otherPos[0]);
+  let c2 = parseInt(otherPos[1]);
+
+  //if the other tile is above, below, left or right of the current tile the swap can happen
+  let moveLeft = r == r2 && c2 == c - 1;
+  let moveRight = r == r2 && c2 == c + 1;
+
+  let moveUp = c == c2 && r2 == r - 1;
+  let moveDown = c == c2 && r2 == r + 1;
+
+  let isAdjacent = moveLeft || moveRight || moveUp || moveDown;
+
+  if (isAdjacent) {
+    let currentImg = currentTile.src;
+    let otherImg = otherTile.src;
+
+    currentTile.src = otherImg;
+    otherTile.src = currentImg;
+
+    turns += 1;
+    document.getElementById('turns').innerText = turns;
+  }
+}
